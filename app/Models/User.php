@@ -61,4 +61,18 @@ class User extends Authenticatable
             ->map(fn ($word) => Str::substr($word, 0, 1))
             ->implode('');
     }
+
+    // Relación muchos-a-muchos con proyectos (con tarifa)
+    public function projects()
+    {
+        return $this->belongsToMany(Project::class, 'user_project_rates')
+                    ->withPivot('rate')
+                    ->withTimestamps();
+    }
+
+    // Relación uno-a-muchos con tareas
+    public function tasks()
+    {
+        return $this->hasMany(Task::class);
+    }
 }
