@@ -9,3 +9,5 @@ Route::get('/ping', function () {
 });
 
 Route::get('/users/{user}/tasks', [TaskController::class, 'index']);
+Route::post('/tasks', [TaskController::class, 'store']);
+Route::get('/projects/{project}/users', [TaskController::class, 'showProjectUsers']);
