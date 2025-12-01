@@ -6,6 +6,7 @@ use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
+use App\Livewire\TaskList;
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,4 +33,8 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+});
+
+Route::get('/user/{user}/tasks', function ($userId) {
+    return view('user-tasks', ['userId' => $userId]); // Devuelve una vista que incluya el componente
 });
